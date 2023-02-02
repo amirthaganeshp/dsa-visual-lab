@@ -3,24 +3,32 @@
 from __future__ import annotations
 
 from dsa_lab.algorithms import (
+    astar_shortest_path,
     bellman_ford_shortest_paths,
     binary_search_steps,
+    count_islands,
+    cyclic_sort,
     dijkstra_shortest_paths,
+    greedy_interval_scheduling,
     knapsack_01,
     kruskal_mst,
     linear_search,
     max_subarray_window,
     merge_intervals,
     prim_mst,
+    quickselect_kth,
     sort_with_steps,
     streaming_medians,
     subsets_backtracking,
+    topological_sort,
     two_sum_sorted,
 )
 from dsa_lab.cli import main
 from dsa_lab.structures import (
     AVLTree,
+    BBox2D,
     BinarySearchTree,
+    BTree,
     DisjointSet,
     FenwickTree,
     HashTable,
@@ -29,7 +37,10 @@ from dsa_lab.structures import (
     MinHeap,
     Queue,
     SegmentTree,
+    SkipList,
+    SpatialRTree,
     Stack,
+    SuffixArray,
     Trie,
 )
 
@@ -145,4 +156,45 @@ def test_all_six_sorts_graphs_mst_and_patterns() -> None:
     assert streaming_medians([5, 15, 1, 3]) == [5.0, 10.0, 5.0, 4.0]
     assert len(subsets_backtracking([1, 2, 3])) == 8
     assert knapsack_01([2, 3, 4, 5], [3, 4, 5, 6], 5)["max_value"] == 7
+
+    sa = SuffixArray("banana")
+    assert sa.search("ana") == [1, 3]
+
+    rt = SpatialRTree(max_entries=2)
+    rt.insert(BBox2D("Cafe", 1.0, 1.0, 2.0, 2.0))
+    rt.insert(BBox2D("Park", 7.0, 7.0, 9.0, 9.0))
+    rt.insert(BBox2D("Library", 4.0, 4.0, 5.0, 5.0))
+    nearest, dist = rt.nearest_neighbor(4.2, 4.3)
+    assert nearest is not None and nearest.label == "Library" and dist == 0.0
+
+    sl = SkipList()
+    for v in [15, 3, 27, 9, 42]:
+        sl.insert(v)
+    assert sl.search(27) == [27] and sl.search(99) == []
+
+    bt = BTree()
+    for v in [10, 20, 5, 6, 12, 30, 7, 17]:
+        bt.insert(v)
+    assert bt.search(12) and not bt.search(99)
+    assert len(bt.level_keys()) >= 2
+
+    coords = {
+        "A": (0.0, 2.0),
+        "B": (2.0, 4.0),
+        "C": (2.0, 0.0),
+        "D": (5.0, 3.0),
+        "E": (5.0, 1.0),
+    }
+    weighted_adj: dict[str, list[tuple[str, float]]] = {
+        k: [(nbr, float(wt)) for nbr, wt in nbrs] for k, nbrs in graph.items()
+    }
+    ast = astar_shortest_path(weighted_adj, coords, "A", "E")
+    assert ast["distance"] == 10.0 and ast["path"][0] == "A" and ast["path"][-1] == "E"
+
+    topo = topological_sort(["A", "B", "C", "D"], [("A", "B"), ("A", "C"), ("B", "D"), ("C", "D")])
+    assert topo == ["A", "B", "C", "D"]
+    assert cyclic_sort([3, 5, 2, 1, 4]) == [1, 2, 3, 4, 5]
+    assert quickselect_kth([38, 27, 43, 3, 9, 82, 10], 4) == 27
+    assert count_islands([[1, 1, 0, 0], [1, 0, 0, 1], [0, 0, 1, 1]]) == 2
+    assert greedy_interval_scheduling([(1, 4), (2, 3), (3, 5), (0, 6)]) == [(2, 3), (3, 5)]
     assert main(["summary"]) == 0

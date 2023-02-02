@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data Structures &amp; Algorithms Visual Lab</title>
-  <meta name="description" content="Easy-to-understand visual playground for Linear DS, Trees, Trie, Heaps, 6 Sorts, Binary Search, Graphs & MST, Problem-Solving Patterns, and Big-O.">
+  <title>Data Structures &amp; Algorithms Visual Lab | Complete Roadmap Explorer</title>
+  <meta name="description" content="Easy-to-understand interactive visualizer for 10 Daily Data Structures, Skip List, Suffix Array, B-Tree, AVL, Segment/Fenwick/DSU, R-Tree, 7 Sorts, Quickselect, 8 Graph Algos, 8 Problem Patterns, and 7 Big-O Runtimes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,90 +33,98 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Data Structures &amp; Algorithms · Roadmap Visual Guide</p>
+      <p class="eyebrow">Data Structures &amp; Algorithms · Complete Roadmap Visual Guide</p>
       <h1>DSA Visually Explained</h1>
       <p class="lead">
-        Start with real-life uses of the 10 core data structures, then play interactively with <strong>Linear/Hash</strong>, <strong>BST Traversals, Min-Heap &amp; Trie</strong>, all <strong>6 Sorts + Binary Search</strong>, <strong>Dijkstra &amp; Kruskal MST</strong>, <strong>Sliding Window / Knapsack DP</strong>, and <strong>Big-O</strong>.
+        Built around everyday mental models and the full DSA roadmap: all <strong>10 Daily Data Structures</strong> (incl. <strong>Suffix Array/Tree</strong> &amp; <strong>Spatial R-Tree</strong>), <strong>Skip List &amp; 2-3 B-Tree</strong>, <strong>AVL, Segment Tree, Fenwick BIT &amp; Union-Find</strong>, <strong>7 Sorts + Quickselect</strong>, <strong>8 Graph Algos (incl. Bellman-Ford, A* &amp; Prim)</strong>, <strong>8 Problem-Solving Patterns</strong>, and <strong>Big-O / Θ / Ω</strong>.
       </p>
+      <div class="nav-pills">
+        <a href="#sec-daily">0. Daily DS (10)</a>
+        <a href="#sec-linear">1. Linear, Skip &amp; Suffix</a>
+        <a href="#sec-trees">2. Trees, Range &amp; R-Tree</a>
+        <a href="#sec-sort">3. Sorting &amp; Search</a>
+        <a href="#sec-graph">4. Graphs &amp; Shortest Paths</a>
+        <a href="#sec-patterns">5. Problem Patterns</a>
+        <a href="#sec-bigo">6. Big-O / Θ / Ω</a>
+      </div>
     </section>
 
-    <section class="panel">
+    <section id="sec-daily" class="panel section">
       <div class="sec-head">
-        <h2>0. 10 Data Structures Used in Daily Life (At a Glance)</h2>
-        <p>Click any structure below to see its mental picture and where real engineering systems use it.</p>
+        <h2>0. 10 Data Structures Used in Daily Life (Click Any Card to Jump)</h2>
+        <p>Start with the intuition and real-world system for each structure—click any card to launch its live lab below.</p>
       </div>
       <div id="dailyCards" class="daily-grid"></div>
     </section>
 
-    <section class="section panel">
+    <section id="sec-linear" class="section panel">
       <div class="sec-head row-between">
         <div>
-          <h2>1. Array, Linked List, Stack, Queue &amp; Hash Table</h2>
-          <p id="structExplain">Push, pop, or insert values to watch pointers, LIFO/FIFO order, and modulo hash buckets update live.</p>
+          <h2>1. Array, Linked List, Stack, Queue, Hash Table, Skip List &amp; Suffix Search</h2>
+          <p id="structExplain">Inspect pointers, LIFO/FIFO order, modulo hash buckets, Skip List express lanes, or live document substring search.</p>
         </div>
         <div id="structTabs" class="seg-buttons"></div>
       </div>
-      <div class="inline-controls">
-        <input id="structInput" type="number" value="42" aria-label="Value to insert">
-        <button id="btnStructAdd" class="btn-primary" type="button">+ Insert / Push</button>
-        <button id="btnStructRem" class="btn-outline" type="button">− Pop / Dequeue</button>
-        <button id="btnStructReset" class="btn-outline" type="button">↻ Reset</button>
-      </div>
+      <div id="structControls" class="inline-controls"></div>
       <div id="structStage" class="stage"></div>
     </section>
 
-    <section class="section two-col">
-      <div class="panel">
-        <div class="sec-head row-between">
-          <div>
-            <h2>2. Trees: BST Traversals, Min-Heap &amp; Trie</h2>
-            <p id="treeExplain">Inspect Pre-Order, In-Order, Post-Order, Level-Order, Min-Heap array vs tree, or Trie autocomplete.</p>
-          </div>
-          <div id="treeTabs" class="seg-buttons"></div>
+    <section id="sec-trees" class="section panel">
+      <div class="sec-head row-between">
+        <div>
+          <h2>2. Trees, Range Indexing &amp; Spatial Nearest Neighbour (BST, AVL, Heap, Trie, B-Tree, Segment, BIT, DSU, R-Tree)</h2>
+          <p id="treeExplain">Explore BST traversals, self-balancing AVL height, Min-Heap, Trie autocomplete, 2-3 B-Tree splits, Segment/Fenwick queries, Union-Find, and 2D R-Tree nearest neighbour.</p>
         </div>
-        <div id="treeControls" class="inline-controls"></div>
-        <div id="treeSvgWrap" class="chart-wrap"></div>
-        <div id="treeMeta" class="meta-bar"></div>
+        <div id="treeTabs" class="seg-buttons"></div>
       </div>
+      <div id="treeControls" class="inline-controls"></div>
+      <div id="treeSvgWrap" class="chart-wrap"></div>
+      <div id="treeMeta" class="meta-bar"></div>
+    </section>
 
-      <div class="panel">
+    <section class="section two-col">
+      <div id="sec-sort" class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>3. All 6 Sorting Algorithms + Binary Search</h2>
-            <p>Watch bar comparisons &amp; swaps, or step through Binary Search halving a sorted array.</p>
+            <h2>3. 7 Sorting Algorithms + Binary Search + Quickselect</h2>
+            <p>Compare O(n²), O(n log n), and Cyclic Sort O(n), or step through Binary Search &amp; Kth Element Quickselect.</p>
           </div>
-          <select id="sortAlgo">
+          <select id="sortAlgo" aria-label="Sorting algorithm">
             <option value="bubble">Bubble Sort O(n²)</option>
             <option value="selection">Selection Sort O(n²)</option>
             <option value="insertion">Insertion Sort O(n²)</option>
             <option value="heapsort">Heap Sort O(n log n)</option>
             <option value="mergesort">Merge Sort O(n log n)</option>
             <option value="quicksort" selected>Quick Sort O(n log n)</option>
+            <option value="cyclic">Cyclic Sort [1..n] O(n)</option>
           </select>
         </div>
         <div class="inline-controls">
           <button id="btnSortRun" class="btn-primary" type="button">▶ Animate Sort</button>
           <button id="btnSortShuffle" class="btn-outline" type="button">↻ Shuffle</button>
-          <button id="btnBinSearch" class="btn-outline" type="button">🔍 Demo Binary Search</button>
-          <span id="sortMetrics" class="muted"></span>
+          <button id="btnBinSearch" class="btn-outline" type="button">🔍 Binary Search</button>
+          <button id="btnQuickselect" class="btn-outline" type="button">⚡ Kth (k=4)</button>
         </div>
+        <div id="sortMetrics" class="muted" style="margin-bottom:6px;">Ready</div>
         <div id="sortChart" class="chart-wrap"></div>
       </div>
-    </section>
 
-    <section class="section two-col">
-      <div class="panel">
+      <div id="sec-graph" class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>4. Graphs: BFS, DFS, Dijkstra &amp; Kruskal MST</h2>
-            <p>Step through traversal from <strong>A</strong> or highlight the Minimum Spanning Tree edges.</p>
+            <h2>4. Graphs: BFS, DFS, Topo Sort, Dijkstra, Bellman-Ford, A*, Kruskal &amp; Prim</h2>
+            <p>Trace pathfinding from A → F (A* uses Euclidean distance heuristic; Bellman-Ford checks negative edges).</p>
           </div>
           <div class="inline-controls" style="margin:0;">
-            <select id="graphAlgo">
+            <select id="graphAlgo" aria-label="Graph algorithm">
               <option value="bfs">BFS (Shortest Hops)</option>
               <option value="dfs">DFS (Depth-First)</option>
+              <option value="topo">Topological Sort (DAG)</option>
               <option value="dijkstra" selected>Dijkstra (Shortest Path)</option>
+              <option value="bellman">Bellman-Ford (Negative Weights)</option>
+              <option value="astar">A* Search (Heuristic g+h)</option>
               <option value="kruskal">Kruskal (Min Spanning Tree)</option>
+              <option value="prim">Prim (Min Spanning Tree)</option>
             </select>
             <button id="btnGraphRun" class="btn-primary" type="button">▶ Run</button>
           </div>
@@ -124,13 +132,34 @@
         <div id="graphSvgWrap" class="chart-wrap"></div>
         <div id="graphMeta" class="meta-bar"></div>
       </div>
+    </section>
 
-      <div class="panel">
-        <div class="sec-head">
-          <h2>5. Problem-Solving Patterns &amp; Big-O Growth</h2>
-          <p>Interactive <strong>Sliding Window</strong> &amp; <strong>0/1 Knapsack</strong> alongside asymptotic growth curves.</p>
+    <section class="section two-col">
+      <div id="sec-patterns" class="panel">
+        <div class="sec-head row-between">
+          <div>
+            <h2>5. Problem-Solving Techniques (8 Patterns Interactive)</h2>
+            <p>Play directly with Sliding Window, Two Pointers, Fast/Slow Cycle, Intervals &amp; Greedy, Two Heaps, Backtracking, Island BFS, and 0/1 Knapsack DP.</p>
+          </div>
+          <div id="patternTabs" class="seg-buttons"></div>
         </div>
         <div id="patternBox" class="pattern-box"></div>
+      </div>
+
+      <div id="sec-bigo" class="panel">
+        <div class="sec-head">
+          <h2>6. Asymptotic Notation (Big-O, Θ, Ω) &amp; 7 Common Runtimes</h2>
+          <p>Compare O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ), and O(n!) as input size n grows.</p>
+        </div>
+        <div class="asymp-grid">
+          <div class="asymp-card"><strong>Big-O · Upper Bound</strong><span>Worst-case ceiling: grows no faster than g(n).</span></div>
+          <div class="asymp-card"><strong>Big-Ω · Lower Bound</strong><span>Best-case floor: takes at least g(n) steps.</span></div>
+          <div class="asymp-card"><strong>Big-Θ · Tight Bound</strong><span>Exact growth rate when O and Ω match.</span></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;font-size:12.5px;margin-bottom:8px;">
+          <span>Max Input Size (n): <strong id="bigONVal">10</strong></span>
+          <input id="bigONInput" type="range" min="4" max="12" step="1" value="10">
+        </label>
         <div id="bigOChart" class="chart-wrap"></div>
       </div>
     </section>

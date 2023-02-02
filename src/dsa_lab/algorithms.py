@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import heapq
+import math
+from collections import deque
 from typing import Any
 
 from dsa_lab.structures import DisjointSet
@@ -328,3 +330,138 @@ def knapsack_01(weights: list[int], values: list[int], capacity: int) -> dict[st
             if w <= cap:
                 dp[i][cap] = max(dp[i][cap], dp[i - 1][cap - w] + val)
     return {"max_value": dp[n][capacity], "dp_table": dp}
+
+
+def astar_shortest_path(
+    adj: dict[str, list[tuple[str, float]]],
+    coords: dict[str, tuple[float, float]],
+    start: str,
+    goal: str,
+) -> dict[str, Any]:
+    """A* Search combining exact path cost g(n) with Euclidean heuristic h(n)."""
+
+    def _h(u: str) -> float:
+        x1, y1 = coords[u]
+        x2, y2 = coords[goal]
+        return math.hypot(x2 - x1, y2 - y1)
+
+    g_score: dict[str, float] = {n: float("inf") for n in adj}
+    g_score[start] = 0.0
+    parent: dict[str, str | None] = {start: None}
+    pq: list[tuple[float, float, str]] = [(_h(start), 0.0, start)]
+    explored: list[str] = []
+
+    while pq:
+        _, g, u = heapq.heappop(pq)
+        if g > g_score[u]:
+            continue
+        explored.append(u)
+        if u == goal:
+            break
+        for v, w in adj[u]:
+            cand = g + w
+            if cand < g_score[v]:
+                g_score[v] = cand
+                parent[v] = u
+                heapq.heappush(pq, (cand + _h(v), cand, v))
+
+    path: list[str] = []
+    cur: str | None = goal if g_score[goal] < float("inf") else None
+    while cur is not None:
+        path.append(cur)
+        cur = parent.get(cur)
+    path.reverse()
+    return {"distance": g_score[goal], "path": path, "explored": explored}
+
+
+def topological_sort(nodes: list[str], edges: list[tuple[str, str]]) -> list[str]:
+    """Kahn's BFS Topological Sort for directed acyclic graphs (DAGs)."""
+    indegree = {n: 0 for n in nodes}
+    adj: dict[str, list[str]] = {n: [] for n in nodes}
+    for u, v in edges:
+        adj[u].append(v)
+        indegree[v] += 1
+    q = deque(sorted(n for n, deg in indegree.items() if deg == 0))
+    order: list[str] = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in sorted(adj[u]):
+            indegree[v] -= 1
+            if indegree[v] == 0:
+                q.append(v)
+    if len(order) != len(nodes):
+        raise ValueError("Graph contains a cycle; topological ordering does not exist")
+    return order
+
+
+def cyclic_sort(nums: list[int]) -> list[int]:
+    """In-place O(n) time, O(1) space Cyclic Sort for integers in range [1..n]."""
+    arr = list(nums)
+    i = 0
+    while i < len(arr):
+        correct = arr[i] - 1
+        if 0 <= correct < len(arr) and arr[i] != arr[correct]:
+            arr[i], arr[correct] = arr[correct], arr[i]
+        else:
+            i += 1
+    return arr
+
+
+def quickselect_kth(nums: list[int], k: int) -> int:
+    """Return 1-indexed ``k``-th smallest element in O(n) average time."""
+    if not 1 <= k <= len(nums):
+        raise ValueError("k out of bounds")
+    arr = list(nums)
+    lo, hi = 0, len(arr) - 1
+    target = k - 1
+    while lo <= hi:
+        pivot = arr[hi]
+        p = lo
+        for j in range(lo, hi):
+            if arr[j] <= pivot:
+                arr[p], arr[j] = arr[j], arr[p]
+                p += 1
+        arr[p], arr[hi] = arr[hi], arr[p]
+        if p == target:
+            return arr[p]
+        if p < target:
+            lo = p + 1
+        else:
+            hi = p - 1
+    return arr[target]
+
+
+def count_islands(grid: list[list[int]]) -> int:
+    """Island Traversal using BFS to count connected components of 1s in a 2D grid."""
+    if not grid:
+        return 0
+    rows, cols = len(grid), len(grid[0])
+    seen = [[False] * cols for _ in range(rows)]
+    islands = 0
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == 1 and not seen[r][c]:
+                islands += 1
+                q = deque([(r, c)])
+                seen[r][c] = True
+                while q:
+                    cr, cc = q.popleft()
+                    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        nr, nc = cr + dr, cc + dc
+                        in_bounds = 0 <= nr < rows and 0 <= nc < cols
+                        if in_bounds and grid[nr][nc] == 1 and not seen[nr][nc]:
+                            seen[nr][nc] = True
+                            q.append((nr, nc))
+    return islands
+
+
+def greedy_interval_scheduling(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Earliest-finish-time Greedy selection of maximum non-overlapping intervals."""
+    chosen: list[tuple[int, int]] = []
+    last_end = -math.inf
+    for start, end in sorted(intervals, key=lambda iv: iv[1]):
+        if start >= last_end:
+            chosen.append((start, end))
+            last_end = end
+    return chosen

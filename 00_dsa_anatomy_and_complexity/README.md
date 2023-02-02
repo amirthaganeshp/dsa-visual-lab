@@ -14,8 +14,11 @@
 | **Trie / Suffix Tree** | Character-by-character prefix tree | Autocomplete, string search | `O(L)` | `O(L)` |
 | **Segment / Fenwick Tree** | Binary range-aggregate tree | Live range sums & updates | `O(log n)` | `O(log n)` |
 | **Disjoint Set (Union-Find)** | Parent pointers + path compression | Kruskal MST, connected components | `O(α(n))` | `O(α(n))` |
-| **Graph (Adj List)** | `u -> [(v1, w1), (v2, w2)]` | Social networks, GPS routing | `O(V+E)` | `O(1)` add edge |
-| **Spatial R-Tree** | Bounding boxes around 2D points | Nearest neighbor, map tiles | `O(log n)` avg | `O(log n)` avg |
+| **Graph (Adj List)** | `u -> [(v1, w1), (v2, w2)]` | Social networks, GPS routing, DAG ordering | `O(V+E)` | `O(1)` add edge |
+| **Spatial R-Tree** | Nested 2D bounding rectangles (MBRs) | Nearest neighbor, map tiles | `O(log n)` avg | `O(log n)` avg |
+| **Suffix Array / Tree** | Sorted suffixes of a document | Ctrl+F substring search, genomics | `O(m log n)` | `O(n log n)` build |
+| **Skip List** | Probabilistic express linked lanes | Redis sorted sets, lock-free index | `O(log n)` avg | `O(log n)` avg |
+| **2-3 / B-Tree** | Multi-key balanced disk blocks | Database B+ Tree indexing, ISAM | `O(log n)` | `O(log n)` |
 
 ---
 
@@ -25,8 +28,8 @@
 - **`Ω(g(n))` (Lower Bound):** Best-case floor — runtime takes *at least* `g(n)`.
 - **`Θ(g(n))` (Tight Bound):** Both upper and lower bounds match (`O` and `Ω`).
 
-Growth hierarchy (fastest → slowest):
-`O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!)`
+Common Runtimes (fastest → slowest):
+`O(1)` Constant < `O(log n)` Logarithmic < `O(n)` Linear < `O(n log n)` Linearithmic < `O(n²)` Polynomial < `O(2ⁿ)` Exponential < `O(n!)` Factorial
 
 ---
 
@@ -38,7 +41,10 @@ Growth hierarchy (fastest → slowest):
 | **Sliding Window** | Contiguous subarray / substring min or max | Max Sum Subarray of size `k`, Longest Unique Substring |
 | **Fast & Slow Pointers** | Cycle detection or midpoint in linked lists | Floyd's Cycle Detection, Middle Node |
 | **Merge Intervals** | Overlapping time windows or meeting rooms | Merge Intervals, Calendar Availability |
+| **Cyclic Sort** | Place numbers `1..n` in-place in `O(n)` | Missing Number, Find All Duplicates |
 | **Two Heaps** | Streaming median from min-heap + max-heap | Find Median from Data Stream |
-| **Top K Elements** | Maintain `k` largest/smallest via size-`k` heap | Top K Frequent Words, K Closest Points |
+| **Kth Element (Quickselect)** | `O(n)` avg selection without full sort | Kth Largest / Smallest Element |
+| **Island Traversal (BFS/DFS)** | Connected regions in a 2D grid / matrix | Number of Islands, Flood Fill |
+| **Greedy Scheduling** | Locally optimal step yields global optimum | Non-overlapping Intervals, Fractional Knapsack |
 | **Backtracking** | Explore + undo choices across decision trees | Subsets, Permutations, N-Queens |
 | **Dynamic Programming** | Overlapping subproblems + optimal substructure | 0/1 Knapsack, Coin Change, Edit Distance |
