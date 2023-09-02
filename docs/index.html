@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Structures &amp; Algorithms Visual Lab</title>
+  <meta name="description" content="Interactive visual playground for Linked Lists, Stacks, Queues, Hash Tables, BST, Min-Heap, Sorting, Graph Search, and Big-O Complexity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand-group">
+        <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
+        <span class="sep">/</span>
+        <span class="brand-title">DSA Visual Lab</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn-outline" href="https://github.com/amirthaganeshp/dsa-visual-lab" target="_blank" rel="noopener">GitHub Repo →</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Data Structures &amp; Algorithms · Visually Explained</p>
+      <h1>Interactive DSA Playground</h1>
+      <p class="lead">
+        Inspect every structure &amp; algorithm step-by-step: pointer wiring in <strong>Linked Lists</strong>, <strong>Stacks/Queues</strong>, <strong>Hash Table</strong> buckets, <strong>BST &amp; Min-Heap</strong> trees, animated <strong>Sorting</strong>, <strong>BFS / DFS / Dijkstra</strong> graphs, and <strong>Big-O</strong> growth curves.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="sec-head row-between">
+        <div>
+          <h2>1. Linear Structures &amp; Hash Table</h2>
+          <p id="structExplain">Push, pop, or insert values to watch pointers, LIFO/FIFO order, and modulo hash buckets update live.</p>
+        </div>
+        <div id="structTabs" class="seg-buttons"></div>
+      </div>
+      <div class="inline-controls">
+        <input id="structInput" type="number" value="42" aria-label="Value to insert">
+        <button id="btnStructAdd" class="btn-primary" type="button">+ Insert / Push</button>
+        <button id="btnStructRem" class="btn-outline" type="button">− Pop / Dequeue</button>
+        <button id="btnStructReset" class="btn-outline" type="button">↻ Reset</button>
+      </div>
+      <div id="structStage" class="stage"></div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <div class="sec-head row-between">
+          <div>
+            <h2>2. Trees: Binary Search Tree &amp; Min-Heap</h2>
+            <p id="treeExplain">Insert integers to see BST left&lt;root&lt;right branching vs Min-Heap array &amp; tree sift-up.</p>
+          </div>
+          <div id="treeTabs" class="seg-buttons"></div>
+        </div>
+        <div class="inline-controls">
+          <input id="treeInput" type="number" value="25" aria-label="Tree key">
+          <button id="btnTreeAdd" class="btn-primary" type="button">+ Insert</button>
+          <button id="btnTreeAction" class="btn-outline" type="button">Pop Min</button>
+          <button id="btnTreeReset" class="btn-outline" type="button">↻ Reset</button>
+        </div>
+        <div id="treeSvgWrap" class="chart-wrap"></div>
+        <div id="treeMeta" class="meta-bar"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head row-between">
+          <div>
+            <h2>3. Animated Sorting Visualizer</h2>
+            <p>Watch comparisons &amp; swaps step-by-step across 16 bars.</p>
+          </div>
+          <select id="sortAlgo">
+            <option value="bubble">Bubble Sort O(n²)</option>
+            <option value="insertion">Insertion Sort O(n²)</option>
+            <option value="mergesort">Merge Sort O(n log n)</option>
+            <option value="quicksort" selected>Quick Sort O(n log n)</option>
+          </select>
+        </div>
+        <div class="inline-controls">
+          <button id="btnSortRun" class="btn-primary" type="button">▶ Animate Sort</button>
+          <button id="btnSortShuffle" class="btn-outline" type="button">↻ Shuffle Bars</button>
+          <span id="sortMetrics" class="muted"></span>
+        </div>
+        <div id="sortChart" class="chart-wrap"></div>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <div class="sec-head row-between">
+          <div>
+            <h2>4. Weighted Graph Traversal (BFS / DFS / Dijkstra)</h2>
+            <p>Step through graph exploration from node <strong>A</strong>.</p>
+          </div>
+          <div class="inline-controls" style="margin:0;">
+            <select id="graphAlgo">
+              <option value="bfs">BFS (Unweighted Hops)</option>
+              <option value="dfs">DFS (Depth-First)</option>
+              <option value="dijkstra" selected>Dijkstra (Min-Cost)</option>
+            </select>
+            <button id="btnGraphRun" class="btn-primary" type="button">▶ Step Graph</button>
+          </div>
+        </div>
+        <div id="graphSvgWrap" class="chart-wrap"></div>
+        <div id="graphMeta" class="meta-bar"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <h2>5. Big-O Time Complexity Growth</h2>
+          <p>Why <code>O(n log n)</code> scales smoothly while <code>O(n²)</code> and <code>O(2ⁿ)</code> explode.</p>
+        </div>
+        <div id="bigOChart" class="chart-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Built from <a href="https://github.com/amirthaganeshp/dsa-visual-lab" target="_blank" rel="noopener">dsa-visual-lab</a> · Amirtha Ganesh Pugazhendhi</span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
