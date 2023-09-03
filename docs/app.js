@@ -7,12 +7,30 @@ if (themeToggle) {
   });
 }
 
+// 0. 10 Daily Data Structures Cards
+const DAILY_DS = [
+  { name: 'Array', pic: '[0 | 1 | 2 | 3]', use: 'Math vectors, matrices, fast O(1) index lookup' },
+  { name: 'Linked List', pic: '[a|•] → [b|•] → null', use: 'Social feeds, playlists, O(1) splice/insert' },
+  { name: 'Stack (LIFO)', pic: 'top [c, b, a]', use: 'Undo/Redo history, call stack, DFS' },
+  { name: 'Queue (FIFO)', pic: 'in → [a, b, c] → out', use: 'Printer jobs, task queues, BFS traversal' },
+  { name: 'Hash Table', pic: 'h(k)%M → bucket chain', use: 'Caches, dictionaries, O(1) avg lookup' },
+  { name: 'Heap (Priority Q)', pic: 'parent ≤ children', use: 'Task scheduling, Dijkstra, streaming median' },
+  { name: 'Tree / BST / AVL', pic: 'left < node < right', use: 'HTML DOM, DB B-Trees, sorted range search' },
+  { name: 'Trie / Suffix Tree', pic: 'd → a → t → a*', use: 'Autocomplete & fast substring search' },
+  { name: 'Graph', pic: 'V nodes + E edges', use: 'Social graphs, GPS shortest paths, MST' },
+  { name: 'Spatial R-Tree', pic: 'nested 2D boxes', use: 'Nearest-neighbor map & geo search' },
+];
+document.getElementById('dailyCards').innerHTML = DAILY_DS
+  .map((d) => `<div class="daily-card"><strong>${d.name}</strong><code>${d.pic}</code><span>${d.use}</span></div>`)
+  .join('');
+
 // 1. Linear Structures & Hash Table
 let activeStruct = 'linkedlist';
 let linearItems = [12, 27, 35, 48];
 let hashVals = [14, 22, 7, 19, 31];
 
 const STRUCT_TABS = [
+  { id: 'array', label: 'Array', desc: 'Contiguous indexed slots [0..n-1]: O(1) random read, O(n) middle insert.' },
   { id: 'linkedlist', label: 'Linked List', desc: 'Nodes point forward via next references: O(1) head insert, O(n) scan.' },
   { id: 'stack', label: 'Stack (LIFO)', desc: 'Last-In, First-Out: push & pop both operate at the top in O(1).' },
   { id: 'queue', label: 'Queue (FIFO)', desc: 'First-In, First-Out: enqueue at tail, dequeue from front in O(1).' },
@@ -41,7 +59,9 @@ function renderStruct() {
     return;
   }
 
-  if (activeStruct === 'linkedlist') {
+  if (activeStruct === 'array') {
+    stage.innerHTML = linearItems.map((v, i) => `<div class="node-box">[${i}] = ${v}</div>`).join('');
+  } else if (activeStruct === 'linkedlist') {
     stage.innerHTML = `<span class="muted">HEAD →</span>` +
       linearItems.map((v) => `<div class="node-box">${v} | •</div><span class="arrow">→</span>`).join('') +
       `<span class="muted">null</span>`;
@@ -61,7 +81,6 @@ document.getElementById('structTabs').innerHTML = STRUCT_TABS
 document.getElementById('structTabs').querySelectorAll('.seg-btn').forEach((b) => {
   b.addEventListener('click', () => { activeStruct = b.dataset.id; renderStruct(); });
 });
-
 document.getElementById('btnStructAdd').addEventListener('click', () => {
   const v = Number(document.getElementById('structInput').value || 0);
   if (activeStruct === 'hashtable') { if (!hashVals.includes(v)) hashVals.push(v); }
@@ -80,10 +99,11 @@ document.getElementById('btnStructReset').addEventListener('click', () => {
   renderStruct();
 });
 
-// 2. BST & Min-Heap Tree Visualizer
+// 2. Trees: BST (with 4 traversals), Min-Heap, Trie
 let activeTree = 'bst';
 let bstVals = [40, 20, 60, 10, 30, 50, 70];
 let heapVals = [10, 20, 30, 40, 25, 50, 60];
+let trieWords = ['data', 'database', 'day', 'docker', 'docs'];
 
 function buildBst(vals) {
   let root = null;
@@ -124,15 +144,65 @@ function heapPop(arr) {
   }
 }
 
+function renderTreeControls() {
+  const wrap = document.getElementById('treeControls');
+  if (activeTree === 'trie') {
+    wrap.innerHTML = `
+      <input id="triePrefix" type="text" value="da" placeholder="prefix..." aria-label="Trie prefix">
+      <input id="trieWord" type="text" value="dag" placeholder="word..." aria-label="Word to add">
+      <button id="btnTrieAdd" class="btn-primary" type="button">+ Add Word</button>
+    `;
+    document.getElementById('triePrefix').addEventListener('input', renderTree);
+    document.getElementById('btnTrieAdd').addEventListener('click', () => {
+      const w = document.getElementById('trieWord').value.trim().toLowerCase();
+      if (w && !trieWords.includes(w)) trieWords.push(w);
+      renderTree();
+    });
+  } else {
+    wrap.innerHTML = `
+      <input id="treeInput" type="number" value="25" aria-label="Tree key">
+      <button id="btnTreeAdd" class="btn-primary" type="button">+ Insert</button>
+      <button id="btnTreeAction" class="btn-outline" type="button">${activeTree === 'bst' ? 'Traversals' : 'Pop Min'}</button>
+      <button id="btnTreeReset" class="btn-outline" type="button">↻ Reset</button>
+    `;
+    document.getElementById('btnTreeAdd').addEventListener('click', () => {
+      const v = Number(document.getElementById('treeInput').value || 0);
+      if (activeTree === 'bst') bstVals.push(v);
+      else heapPush(heapVals, v);
+      renderTree();
+    });
+    document.getElementById('btnTreeAction').addEventListener('click', () => {
+      if (activeTree === 'heap') heapPop(heapVals);
+      renderTree();
+    });
+    document.getElementById('btnTreeReset').addEventListener('click', () => {
+      bstVals = [40, 20, 60, 10, 30, 50, 70];
+      heapVals = [10, 20, 30, 40, 25, 50, 60];
+      renderTree();
+    });
+  }
+}
+
 function renderTree() {
   document.getElementById('treeTabs').querySelectorAll('.seg-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.id === activeTree);
   });
-  document.getElementById('btnTreeAction').textContent = activeTree === 'bst' ? 'In-Order Check' : 'Pop Min';
 
-  const w = 460, h = 230;
+  if (activeTree === 'trie') {
+    const pref = (document.getElementById('triePrefix')?.value || '').trim().toLowerCase();
+    const matches = trieWords.filter((w) => w.startsWith(pref));
+    document.getElementById('treeSvgWrap').innerHTML = `
+      <div class="stage" style="min-height:170px;flex-direction:column;align-items:flex-start;">
+        <div><strong>Stored Dictionary:</strong> ${trieWords.map((w) => `<span class="node-box" style="padding:4px 9px;margin:2px;display:inline-block">${w}</span>`).join('')}</div>
+        <div style="margin-top:8px;"><strong>Prefix "${pref}" Matches:</strong> ${matches.length ? matches.join(', ') : '<span class="muted">none</span>'}</div>
+      </div>
+    `;
+    document.getElementById('treeMeta').textContent = 'Trie searches prefixes in O(L) time where L = prefix length.';
+    return;
+  }
+
+  const w = 460, h = 225;
   const edges = [], nodes = [];
-
   if (activeTree === 'bst') {
     const root = buildBst(bstVals);
     const walk = (n, x, y, dx) => {
@@ -141,9 +211,19 @@ function renderTree() {
       if (n.r) { edges.push([x, y, x + dx, y + 54]); walk(n.r, x + dx, y + 54, dx * 0.54); }
       nodes.push([x, y, n.k]);
     };
-    walk(root, w / 2, 30, 105);
-    const sorted = [...new Set(bstVals)].sort((a, b) => a - b);
-    document.getElementById('treeMeta').textContent = `BST In-Order (Sorted): [${sorted.join(', ')}]`;
+    walk(root, w / 2, 28, 105);
+
+    const pre = [], ino = [], post = [], bfs = [];
+    const tPre = (n) => { if (!n) return; pre.push(n.k); tPre(n.l); tPre(n.r); };
+    const tIn = (n) => { if (!n) return; tIn(n.l); ino.push(n.k); tIn(n.r); };
+    const tPost = (n) => { if (!n) return; tPost(n.l); tPost(n.r); post.push(n.k); };
+    tPre(root); tIn(root); tPost(root);
+    if (root) {
+      const q = [root];
+      while (q.length) { const n = q.shift(); bfs.push(n.k); if (n.l) q.push(n.l); if (n.r) q.push(n.r); }
+    }
+    document.getElementById('treeMeta').innerHTML =
+      `<strong>Pre:</strong> [${pre.join(',')}] · <strong>In (Sorted):</strong> [${ino.join(',')}] · <strong>Post:</strong> [${post.join(',')}] · <strong>BFS:</strong> [${bfs.join(',')}]`;
   } else {
     const pos = [];
     for (let i = 0; i < heapVals.length; i++) {
@@ -151,7 +231,7 @@ function renderTree() {
       const idxInLevel = i - (2 ** level - 1);
       const cols = 2 ** level;
       const x = ((idxInLevel + 0.5) / cols) * (w - 40) + 20;
-      const y = 30 + level * 54;
+      const y = 28 + level * 54;
       pos.push([x, y]);
       if (i > 0) {
         const p = Math.floor((i - 1) / 2);
@@ -168,29 +248,15 @@ function renderTree() {
 }
 
 document.getElementById('treeTabs').innerHTML = `
-  <button type="button" class="seg-btn active" data-id="bst">Binary Search Tree</button>
+  <button type="button" class="seg-btn active" data-id="bst">BST</button>
   <button type="button" class="seg-btn" data-id="heap">Min-Heap</button>
+  <button type="button" class="seg-btn" data-id="trie">Trie</button>
 `;
 document.getElementById('treeTabs').querySelectorAll('.seg-btn').forEach((b) => {
-  b.addEventListener('click', () => { activeTree = b.dataset.id; renderTree(); });
-});
-document.getElementById('btnTreeAdd').addEventListener('click', () => {
-  const v = Number(document.getElementById('treeInput').value || 0);
-  if (activeTree === 'bst') bstVals.push(v);
-  else heapPush(heapVals, v);
-  renderTree();
-});
-document.getElementById('btnTreeAction').addEventListener('click', () => {
-  if (activeTree === 'heap') { heapPop(heapVals); renderTree(); }
-  else renderTree();
-});
-document.getElementById('btnTreeReset').addEventListener('click', () => {
-  bstVals = [40, 20, 60, 10, 30, 50, 70];
-  heapVals = [10, 20, 30, 40, 25, 50, 60];
-  renderTree();
+  b.addEventListener('click', () => { activeTree = b.dataset.id; renderTreeControls(); renderTree(); });
 });
 
-// 3. Sorting Visualizer
+// 3. All 6 Sorting Algorithms + Binary Search
 let sortArr = [];
 let sortTimer = null;
 
@@ -198,16 +264,18 @@ function shuffleSort() {
   if (sortTimer) { clearTimeout(sortTimer); sortTimer = null; }
   sortArr = Array.from({ length: 16 }, () => Math.floor(Math.random() * 85) + 15);
   document.getElementById('sortMetrics').textContent = 'Ready';
-  drawBars(sortArr, []);
+  drawBars(sortArr, [], []);
 }
 
-function drawBars(arr, active) {
+function drawBars(arr, active, rangeIdx) {
   const w = 440, h = 210, pad = 20;
   const bw = (w - pad * 2) / arr.length;
   const activeSet = new Set(active);
+  const rangeSet = new Set(rangeIdx);
   const bars = arr.map((v, i) => {
     const bh = (v / 100) * (h - pad * 2);
-    return `<rect x="${(pad + i * bw + 2).toFixed(1)}" y="${(h - pad - bh).toFixed(1)}" width="${Math.max(4, bw - 4).toFixed(1)}" height="${bh.toFixed(1)}" fill="${activeSet.has(i) ? '#f472b6' : '#38bdf8'}" rx="3" />`;
+    const fill = activeSet.has(i) ? '#f472b6' : rangeSet.has(i) ? '#34d399' : '#38bdf8';
+    return `<rect x="${(pad + i * bw + 2).toFixed(1)}" y="${(h - pad - bh).toFixed(1)}" width="${Math.max(4, bw - 4).toFixed(1)}" height="${bh.toFixed(1)}" fill="${fill}" rx="3" />`;
   }).join('');
   document.getElementById('sortChart').innerHTML = `<svg viewBox="0 0 ${w} ${h}">${bars}</svg>`;
 }
@@ -226,6 +294,16 @@ function generateSortFrames(input, algo) {
         snap([j, j + 1]);
       }
     }
+  } else if (algo === 'selection') {
+    for (let i = 0; i < a.length; i++) {
+      let minIdx = i;
+      for (let j = i + 1; j < a.length; j++) {
+        cmp++;
+        if (a[j] < a[minIdx]) minIdx = j;
+      }
+      if (minIdx !== i) { [a[i], a[minIdx]] = [a[minIdx], a[i]]; swp++; }
+      snap([i, minIdx]);
+    }
   } else if (algo === 'insertion') {
     for (let i = 1; i < a.length; i++) {
       let cur = a[i], j = i - 1;
@@ -233,6 +311,20 @@ function generateSortFrames(input, algo) {
         cmp++; a[j + 1] = a[j]; swp++; snap([j, j + 1]); j--;
       }
       a[j + 1] = cur; snap([j + 1]);
+    }
+  } else if (algo === 'heapsort') {
+    const sift = (size, idx) => {
+      while (true) {
+        let big = idx, l = 2 * idx + 1, r = 2 * idx + 2;
+        if (l < size) { cmp++; if (a[l] > a[big]) big = l; }
+        if (r < size) { cmp++; if (a[r] > a[big]) big = r; }
+        if (big === idx) break;
+        [a[idx], a[big]] = [a[big], a[idx]]; swp++; snap([idx, big]); idx = big;
+      }
+    };
+    for (let i = Math.floor(a.length / 2) - 1; i >= 0; i--) sift(a.length, i);
+    for (let end = a.length - 1; end > 0; end--) {
+      [a[0], a[end]] = [a[end], a[0]]; swp++; snap([0, end]); sift(end, 0);
     }
   } else if (algo === 'mergesort') {
     const ms = (l, r) => {
@@ -275,15 +367,38 @@ document.getElementById('btnSortRun').addEventListener('click', () => {
   let idx = 0;
   const tick = () => {
     const f = frames[idx++];
-    drawBars(f.arr, f.act);
+    drawBars(f.arr, f.act, []);
     document.getElementById('sortMetrics').textContent = `Comparisons: ${f.cmp} · Writes/Swaps: ${f.swp}`;
     if (idx < frames.length) sortTimer = setTimeout(tick, 45);
     else sortArr = f.arr;
   };
   tick();
 });
+document.getElementById('btnBinSearch').addEventListener('click', () => {
+  if (sortTimer) clearTimeout(sortTimer);
+  sortArr.sort((x, y) => x - y);
+  const target = sortArr[11];
+  const steps = [];
+  let lo = 0, hi = sortArr.length - 1;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    steps.push({ lo, mid, hi });
+    if (sortArr[mid] === target) break;
+    if (sortArr[mid] < target) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  let sIdx = 0;
+  const tick = () => {
+    const st = steps[sIdx++];
+    const range = Array.from({ length: st.hi - st.lo + 1 }, (_, k) => st.lo + k);
+    drawBars(sortArr, [st.mid], range);
+    document.getElementById('sortMetrics').textContent = `Binary Search target=${target} · step ${sIdx}/${steps.length} [lo=${st.lo}, mid=${st.mid}, hi=${st.hi}]`;
+    if (sIdx < steps.length) sortTimer = setTimeout(tick, 550);
+  };
+  tick();
+});
 
-// 4. Weighted Graph Traversal
+// 4. Weighted Graph Traversal + Kruskal MST
 const GRAPH_NODES = {
   A: { x: 60, y: 115 },
   B: { x: 170, y: 45 },
@@ -297,14 +412,15 @@ const GRAPH_EDGES = [
   ['C', 'E', 8], ['D', 'E', 2], ['D', 'F', 3], ['E', 'F', 1],
 ];
 
-function drawGraph(visitedOrder, stepCount, distances) {
+function drawGraph(visitedOrder, stepCount, distances, mstEdgeSet) {
   const visited = new Set(visitedOrder.slice(0, stepCount));
   const cur = stepCount > 0 ? visitedOrder[stepCount - 1] : null;
   const w = 460, h = 230;
   const edgeSvg = GRAPH_EDGES.map(([u, v, wt]) => {
     const p1 = GRAPH_NODES[u], p2 = GRAPH_NODES[v];
     const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
-    return `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="rgba(148,163,184,0.45)" stroke-width="2" />
+    const isMst = mstEdgeSet && (mstEdgeSet.has(`${u}-${v}`) || mstEdgeSet.has(`${v}-${u}`));
+    return `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${isMst ? '#34d399' : 'rgba(148,163,184,0.45)'}" stroke-width="${isMst ? 4 : 2}" />
             <text x="${mx}" y="${my - 4}" text-anchor="middle" fill="#94a3b8" font-size="11">${wt}</text>`;
   }).join('');
 
@@ -326,9 +442,22 @@ document.getElementById('btnGraphRun').addEventListener('click', () => {
   GRAPH_EDGES.forEach(([u, v, wt]) => { adj[u].push([v, wt]); adj[v].push([u, wt]); });
 
   const algo = document.getElementById('graphAlgo').value;
+  if (algo === 'kruskal') {
+    const par = Object.fromEntries(Object.keys(GRAPH_NODES).map((k) => [k, k]));
+    const find = (x) => (par[x] === x ? x : (par[x] = find(par[x])));
+    const mstSet = new Set();
+    let total = 0;
+    [...GRAPH_EDGES].sort((a, b) => a[2] - b[2]).forEach(([u, v, wt]) => {
+      const ru = find(u), rv = find(v);
+      if (ru !== rv) { par[ru] = rv; mstSet.add(`${u}-${v}`); total += wt; }
+    });
+    drawGraph(Object.keys(GRAPH_NODES), 6, null, mstSet);
+    document.getElementById('graphMeta').textContent = `Kruskal MST edges: ${[...mstSet].join(', ')} · Total Weight = ${total}`;
+    return;
+  }
+
   let order = [];
   let distances = null;
-
   if (algo === 'bfs') {
     const q = ['A'], seen = new Set(['A']);
     while (q.length) {
@@ -361,16 +490,34 @@ document.getElementById('btnGraphRun').addEventListener('click', () => {
   let step = 0;
   const tick = () => {
     step++;
-    drawGraph(order, step, distances);
+    drawGraph(order, step, distances, null);
     document.getElementById('graphMeta').textContent = `Visit order: ${order.slice(0, step).join(' → ')}`;
     if (step < order.length) graphTimer = setTimeout(tick, 450);
   };
   tick();
 });
 
-// 5. Big-O Growth Curve
+// 5. Problem-Solving Patterns (Sliding Window) + Big-O Curve
+const WIN_ARR = [2, 1, 5, 1, 3, 2];
+let winStart = 0;
+function renderPattern() {
+  const k = 3;
+  const sum = WIN_ARR.slice(winStart, winStart + k).reduce((a, b) => a + b, 0);
+  document.getElementById('patternBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span><strong>Sliding Window (k = 3):</strong> current sum = <strong>${sum}</strong> (max = 9)</span>
+      <button id="btnWinNext" type="button" class="seg-btn">Slide →</button>
+    </div>
+    <div class="win-row">${WIN_ARR.map((v, i) => `<span class="win-cell ${i >= winStart && i < winStart + k ? 'in' : ''}">${v}</span>`).join('')}</div>
+  `;
+  document.getElementById('btnWinNext').addEventListener('click', () => {
+    winStart = (winStart + 1) % (WIN_ARR.length - k + 1);
+    renderPattern();
+  });
+}
+
 function renderBigO() {
-  const w = 440, h = 230, pad = 34;
+  const w = 440, h = 165, pad = 28;
   const ns = Array.from({ length: 20 }, (_, i) => i + 1);
   const maxY = 120;
   const sx = (n) => pad + ((n - 1) / 19) * (w - pad * 2);
@@ -397,7 +544,9 @@ function renderBigO() {
 }
 
 renderStruct();
+renderTreeControls();
 renderTree();
 shuffleSort();
-drawGraph([], 0, null);
+drawGraph([], 0, null, null);
+renderPattern();
 renderBigO();

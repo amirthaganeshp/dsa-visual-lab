@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data Structures &amp; Algorithms Visual Lab</title>
-  <meta name="description" content="Interactive visual playground for Linked Lists, Stacks, Queues, Hash Tables, BST, Min-Heap, Sorting, Graph Search, and Big-O Complexity.">
+  <meta name="description" content="Easy-to-understand visual playground for Linear DS, Trees, Trie, Heaps, 6 Sorts, Binary Search, Graphs & MST, Problem-Solving Patterns, and Big-O.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,17 +33,25 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Data Structures &amp; Algorithms · Visually Explained</p>
-      <h1>Interactive DSA Playground</h1>
+      <p class="eyebrow">Data Structures &amp; Algorithms · Roadmap Visual Guide</p>
+      <h1>DSA Visually Explained</h1>
       <p class="lead">
-        Inspect every structure &amp; algorithm step-by-step: pointer wiring in <strong>Linked Lists</strong>, <strong>Stacks/Queues</strong>, <strong>Hash Table</strong> buckets, <strong>BST &amp; Min-Heap</strong> trees, animated <strong>Sorting</strong>, <strong>BFS / DFS / Dijkstra</strong> graphs, and <strong>Big-O</strong> growth curves.
+        Start with real-life uses of the 10 core data structures, then play interactively with <strong>Linear/Hash</strong>, <strong>BST Traversals, Min-Heap &amp; Trie</strong>, all <strong>6 Sorts + Binary Search</strong>, <strong>Dijkstra &amp; Kruskal MST</strong>, <strong>Sliding Window / Knapsack DP</strong>, and <strong>Big-O</strong>.
       </p>
     </section>
 
     <section class="panel">
+      <div class="sec-head">
+        <h2>0. 10 Data Structures Used in Daily Life (At a Glance)</h2>
+        <p>Click any structure below to see its mental picture and where real engineering systems use it.</p>
+      </div>
+      <div id="dailyCards" class="daily-grid"></div>
+    </section>
+
+    <section class="section panel">
       <div class="sec-head row-between">
         <div>
-          <h2>1. Linear Structures &amp; Hash Table</h2>
+          <h2>1. Array, Linked List, Stack, Queue &amp; Hash Table</h2>
           <p id="structExplain">Push, pop, or insert values to watch pointers, LIFO/FIFO order, and modulo hash buckets update live.</p>
         </div>
         <div id="structTabs" class="seg-buttons"></div>
@@ -61,17 +69,12 @@
       <div class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>2. Trees: Binary Search Tree &amp; Min-Heap</h2>
-            <p id="treeExplain">Insert integers to see BST left&lt;root&lt;right branching vs Min-Heap array &amp; tree sift-up.</p>
+            <h2>2. Trees: BST Traversals, Min-Heap &amp; Trie</h2>
+            <p id="treeExplain">Inspect Pre-Order, In-Order, Post-Order, Level-Order, Min-Heap array vs tree, or Trie autocomplete.</p>
           </div>
           <div id="treeTabs" class="seg-buttons"></div>
         </div>
-        <div class="inline-controls">
-          <input id="treeInput" type="number" value="25" aria-label="Tree key">
-          <button id="btnTreeAdd" class="btn-primary" type="button">+ Insert</button>
-          <button id="btnTreeAction" class="btn-outline" type="button">Pop Min</button>
-          <button id="btnTreeReset" class="btn-outline" type="button">↻ Reset</button>
-        </div>
+        <div id="treeControls" class="inline-controls"></div>
         <div id="treeSvgWrap" class="chart-wrap"></div>
         <div id="treeMeta" class="meta-bar"></div>
       </div>
@@ -79,19 +82,22 @@
       <div class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>3. Animated Sorting Visualizer</h2>
-            <p>Watch comparisons &amp; swaps step-by-step across 16 bars.</p>
+            <h2>3. All 6 Sorting Algorithms + Binary Search</h2>
+            <p>Watch bar comparisons &amp; swaps, or step through Binary Search halving a sorted array.</p>
           </div>
           <select id="sortAlgo">
             <option value="bubble">Bubble Sort O(n²)</option>
+            <option value="selection">Selection Sort O(n²)</option>
             <option value="insertion">Insertion Sort O(n²)</option>
+            <option value="heapsort">Heap Sort O(n log n)</option>
             <option value="mergesort">Merge Sort O(n log n)</option>
             <option value="quicksort" selected>Quick Sort O(n log n)</option>
           </select>
         </div>
         <div class="inline-controls">
           <button id="btnSortRun" class="btn-primary" type="button">▶ Animate Sort</button>
-          <button id="btnSortShuffle" class="btn-outline" type="button">↻ Shuffle Bars</button>
+          <button id="btnSortShuffle" class="btn-outline" type="button">↻ Shuffle</button>
+          <button id="btnBinSearch" class="btn-outline" type="button">🔍 Demo Binary Search</button>
           <span id="sortMetrics" class="muted"></span>
         </div>
         <div id="sortChart" class="chart-wrap"></div>
@@ -102,16 +108,17 @@
       <div class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>4. Weighted Graph Traversal (BFS / DFS / Dijkstra)</h2>
-            <p>Step through graph exploration from node <strong>A</strong>.</p>
+            <h2>4. Graphs: BFS, DFS, Dijkstra &amp; Kruskal MST</h2>
+            <p>Step through traversal from <strong>A</strong> or highlight the Minimum Spanning Tree edges.</p>
           </div>
           <div class="inline-controls" style="margin:0;">
             <select id="graphAlgo">
-              <option value="bfs">BFS (Unweighted Hops)</option>
+              <option value="bfs">BFS (Shortest Hops)</option>
               <option value="dfs">DFS (Depth-First)</option>
-              <option value="dijkstra" selected>Dijkstra (Min-Cost)</option>
+              <option value="dijkstra" selected>Dijkstra (Shortest Path)</option>
+              <option value="kruskal">Kruskal (Min Spanning Tree)</option>
             </select>
-            <button id="btnGraphRun" class="btn-primary" type="button">▶ Step Graph</button>
+            <button id="btnGraphRun" class="btn-primary" type="button">▶ Run</button>
           </div>
         </div>
         <div id="graphSvgWrap" class="chart-wrap"></div>
@@ -120,9 +127,10 @@
 
       <div class="panel">
         <div class="sec-head">
-          <h2>5. Big-O Time Complexity Growth</h2>
-          <p>Why <code>O(n log n)</code> scales smoothly while <code>O(n²)</code> and <code>O(2ⁿ)</code> explode.</p>
+          <h2>5. Problem-Solving Patterns &amp; Big-O Growth</h2>
+          <p>Interactive <strong>Sliding Window</strong> &amp; <strong>0/1 Knapsack</strong> alongside asymptotic growth curves.</p>
         </div>
+        <div id="patternBox" class="pattern-box"></div>
         <div id="bigOChart" class="chart-wrap"></div>
       </div>
     </section>
